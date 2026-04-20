@@ -18,3 +18,12 @@ public class AddressBookController {
         return "Address Book App is running!";
     }
 }
+    @PostMapping
+    public ResponseEntity<String> create(@Valid @RequestBody AddressBookDTO dto) {
+        return ResponseEntity.ok(service.createContact(dto));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> update(@PathVariable int id, @Valid @RequestBody AddressBookDTO dto) {
+        return ResponseEntity.ok(service.updateContact(id, dto));
+    }
